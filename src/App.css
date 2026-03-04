@@ -1,0 +1,226 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: url("https://img.freepik.com/free-photo/mesmerizing-view-lenticular-cloud-laziska-gorne-poland_181624-45724.jpg?semt=ais_user_personalization&w=740&q=80");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  filter: blur(8px);      /* ระดับความเบลอ */
+  transform: scale(1.05); /* กันขอบขาวตอนเบลอ */
+
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background: rgba(255, 255, 255, 0.4); /* ขาวนวล */
+  z-index: -1;
+}
+
+
+.App{
+  width: 480px;
+  height: 800px;
+  margin: 2rem auto;
+  background-image: url('img/app.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: 0.2s ease;
+  border-radius: 10px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.App-hover{
+  box-shadow: 3px 3px 20px rgba(0, 0, 0, 0.5);
+}
+
+.App.hot{
+  background-image: linear-gradient(to bottom, 
+  rgba(255, 167, 16, 0.52),
+  rgba(0,0,0,0.75)),
+  url(img/hot.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: 0.2s ease;
+}
+
+.App.cold{
+  background-image: linear-gradient(to bottom, 
+  rgba(0, 229, 255, 0.52),
+  rgba(0,0,0,0.75)),
+  url(img/cold.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: 0.2s ease;
+}
+
+main{
+  min-height: 100vh;
+  padding: 25px;
+}
+
+.search-container{
+  width: 100%;
+  margin: 0 0 75px;
+  position: relative;
+  
+}
+
+.search-bar{
+  color: black;
+  font-size: 16px;
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  outline: none;
+  appearance: none;
+  border-radius: 5px;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.search-container .search-bar:focus{
+  background-color: white;
+}
+.location-container{
+  color: white;
+  font-size: 30px;
+  text-align: center;
+  text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.location-container .date{
+  color: white;
+  font-size: 20px;
+}
+
+.weather-container{
+  text-align: center;
+}
+
+.weather-container .temperature{
+  color: white;
+  position: relative;
+  display: inline-block;
+  margin: 30px auto;
+  padding: 15px 25px;
+  font-size: 100px;
+  font-weight: bold;
+  border: 2px solid white;
+  border-radius: 5px;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+  text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.weather-container .weather{
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.autocomplete {
+  position: absolute;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  margin-top: 0.4rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  list-style: none;
+  padding: 0;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.autocomplete li {
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition:  0.2s;
+}
+
+.autocomplete li:hover {
+  background: #f0f0f0;
+}
+
+.app-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.2rem;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.unit-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.unit-toggle button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(255, 255, 255, 0.6);
+  color: #333;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* hover */
+.unit-toggle button:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+/* ปุ่มที่ถูกเลือก */
+.unit-toggle button.active {
+  background: #ff9800;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.humidity{
+  color: white;
+  font-size: 35px;
+  font-weight: 500;
+}
